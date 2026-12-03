@@ -92,7 +92,13 @@ export class NGDesktopUtilsService {
      * @param text to be set in clipboard
      */
     setClipboardContent(text: string) {
-        this.electron.clipboard.writeText(text);
+        if (this.electron.clipboard) {
+            // Electron 43 and older expose the clipboard module in the renderer
+            this.electron.clipboard.writeText(text);
+            return;
+        }
+        // Electron 44+ removed it from the renderer: use the W3C Clipboard API
+        return navigator.clipboard.writeText(text);
     }
 
 
@@ -100,7 +106,12 @@ export class NGDesktopUtilsService {
      * Get clipboard text.
      */
     getClipboardContent() {
-        return this.electron.clipboard.readText();
+        if (this.electron.clipboard) {
+            // Electron 43 and older expose the clipboard module in the renderer
+            return this.electron.clipboard.readText();
+        }
+        // Electron 44+ removed it from the renderer: use the W3C Clipboard API (returns a Promise)
+        return navigator.clipboard.readText();
     }
 
     /**
