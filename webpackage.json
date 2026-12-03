@@ -89,7 +89,13 @@
       {
         "version": "2026.9.0",
         "url": "https://github.com/Servoy/ngdesktoputils/releases/download/v2026.9.0/ngdesktoputils.zip",
-        "servoy-version":"2026.9.0",
+        "servoy-version":"2026.9.0 - 2026.9.x",
+	"dependency":"ngdesktopfile#>=2026.9.0"
+      },
+      {
+        "version": "2026.12.0",
+        "url": "https://github.com/Servoy/ngdesktoputils/releases/download/v2026.12.0/ngdesktoputils.zip",
+        "servoy-version":"2026.12.0",
 	"dependency":"ngdesktopfile#>=2026.9.0"
       }
     ]
